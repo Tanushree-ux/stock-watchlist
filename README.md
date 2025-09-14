@@ -1,70 +1,107 @@
-# Getting Started with Create React App
+# 📊 Stock Watchlist
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This project is a **React-based Stock Watchlist application** that allows users to:  
+- View live-like stock data (simulated API).  
+- Search and sort stocks.  
+- Mark favorites (persisted via localStorage).  
+- View details with charts in a drawer.  
+- Handle simulated network errors gracefully.  
 
-## Available Scripts
+The project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+
+---
+
+## 🚀 Getting Started
 
 In the project directory, you can run:
 
 ### `npm start`
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Runs the app in development mode.  
+Open [http://localhost:3000](http://localhost:3000) in your browser.  
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+The page reloads automatically if you make edits.  
+Lint errors (if any) will appear in the console.
 
 ### `npm test`
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Launches the test runner in interactive watch mode.  
+Tests include unit tests for StockCard, Toggle, and Error handling.  
 
 ### `npm run build`
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Builds the app for production in the `build` folder.  
+It bundles React in production mode and optimizes performance.  
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+The build is minified and filenames include content hashes.  
+Your app is ready for deployment.  
 
 ### `npm run eject`
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+⚠️ **Warning**: This is a one-way operation. Once you eject, you cannot go back.  
+Ejecting copies configuration files (Webpack, Babel, ESLint, etc.) into your project for full control.  
+You usually won’t need this for small/medium projects.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+---
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## ❓ Clarifying Questions Asked Before Starting
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+1. Should stock data come from a **real API** or is a **simulated API** sufficient?  
+2. Should favorites persist across sessions (localStorage/DB)?  
+3. What’s the minimum device support — **desktop only or mobile-first**?  
+4. Should search/sort be client-only or integrated with an API?  
+5. How should network failures be handled — **retry button or auto-retry**?  
 
-## Learn More
+### ✅ Assumptions
+- A simulated API with random fluctuations (`fetchStocksFake`) is acceptable.  
+- Favorites are persisted in **localStorage**.  
+- App is responsive (1–6 columns grid).  
+- Search, sort, and filter run on the **client-side**.  
+- Failures show an **error message with Retry** button.  
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+---
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## ✨ Features Implemented
 
-### Code Splitting
+- 🔎 **Search bar** to filter by stock name/symbol.  
+- 📊 **Sorting** (by % change, market cap, futures).  
+- ⭐ **Favorites** toggle, persisted in localStorage.  
+- 📈 **Drawer with chart** for stock details.  
+- ♻️ **Refresh button** to re-fetch simulated data.  
+- ⚠️ **Error handling** with retry option.  
+- 📱 **Responsive design** — 1 to 6 columns.  
+- ✅ **Unit tests** for critical components.  
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+---
 
-### Analyzing the Bundle Size
+## ⚖️ Trade-offs / Next Steps
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+- Currently uses **fake API** → can integrate real stock market API.  
+- **Charts** are simulated → can upgrade to real-time WebSocket-based charts.  
+- **Tests** cover basics but integration tests can be expanded.  
+- Favorites in **localStorage** → could be upgraded to backend persistence.  
+- Styling is **custom CSS** → could migrate to Tailwind/MUI for scalability.  
 
-### Making a Progressive Web App
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## 📚 Learn More
 
-### Advanced Configuration
+- [Create React App Docs](https://facebook.github.io/create-react-app/docs/getting-started)  
+- [React Docs](https://reactjs.org/)  
+- [Testing Library Docs](https://testing-library.com/docs/react-testing-library/intro)  
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+---
 
-### Deployment
+## 🧪 Example Test
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+```javascript
+// src/_tests_/StockCard.test.jsx
+import { render, screen } from "@testing-library/react";
+import StockCard from "../components/StockCard";
 
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+test("renders card with symbol and prices", () => {
+  render(<StockCard stock={{ symbol: "RELIANCE", capMarketLTP: 100, futuresLTP: 105, percentChange: 2.5 }} />);
+  expect(screen.getByText(/RELIANCE/)).toBeInTheDocument();
+  expect(screen.getByText(/105/)).toBeInTheDocument();
+  expect(screen.getByText(/\+?2.5%/)).toBeInTheDocument();
+});

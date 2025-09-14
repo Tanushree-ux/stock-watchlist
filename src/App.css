@@ -1,38 +1,399 @@
-.App {
-  text-align: center;
+.app-container {
+  max-width: 1280px;
+  margin: 28px auto;
+  padding: 20px;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* ---------------- HEADER ---------------- */
+.app-header {
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.logo {
+  width: 5rem;
+  height: 5rem;
+  background: linear-gradient(135deg, var(--accent), var(--card-bg));
+  color: #fff;
+  display: flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 1.9rem;
+  font-family: 'serif';
+  box-shadow: 0 8px 20px rgba(124, 58, 237, 0.12);
 }
 
-.App-link {
-  color: #61dafb;
+.app-header h1 {
+  margin: 0;
+  font-size: 2.1rem;
+  font-family: 'monospace';
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.subtitle {
+  margin: 0;
+  font-family: 'cursive';
+  color: var(--muted);
+}
+
+/* ---------------- SEARCH & SORT ---------------- */
+.search-sort {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  padding: 8px 12px;
+  border-radius: 10px;
+  min-width: 240px;
+  flex: 1;
+  width: 70%;
+}
+
+.search .icon {
+  color: var(--card-bg);
+  font-size: 1.3rem;
+}
+
+.search input {
+  border: 0;
+  outline: 0;
+  font-size: 0.95rem;
+}
+
+/* ---------------- CONTROLS ---------------- */
+.controls-right {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding-left: 2.1rem;
+}
+
+.select-label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--muted);
+  padding-right: 2.1rem;
+  font-weight: 700;
+}
+
+.select-label select {
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid #e6e9ef;
+  background: #fff;
+}
+
+/* ---------------- BUTTONS ---------------- */
+.btn {
+  background: transparent;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.btn.primary {
+  background: var(--card-bg);
+  color: #fff;
+  border: none;
+  box-shadow: 0 6px 16px rgba(14, 165, 164, 0.10);
+}
+
+.btn.small {
+  font-size: 0.85rem;
+  width: 4rem;
+}
+
+.btn:hover {
+  transform: rotateX(18deg);
+  box-shadow: -1px 2px 9px -1px var(--card-bg);
+  color: #000417 !important;
+  background: var(--bg-white) !important;
+}
+
+.btn.tiny {
+  font-size: 0.8rem;
+  border-radius: 2rem;
+  background: white;
+  color: black !important;
+  height: 1.3rem;
+  line-height: 0;
+}
+
+/* ---------------- GRID ---------------- */
+.watchlist-grid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 16px;
+}
+
+@media (min-width: 600px) {
+  .watchlist-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
+}
+
+@media (min-width: 900px) {
+  .watchlist-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Desktop: EXACTLY 6 columns */
+@media (min-width: 1200px) {
+  .watchlist-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+@media (min-width: 300px) and (max-width: 600px) {
+  .app-header {
+    display: grid;
+  }
+}
+
+/* ---------------- CARD ---------------- */
+.stock-card {
+  background: var(--card-bg);
+  padding: 12px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+  min-height: 110px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: transform .12s ease, box-shadow .12s ease;
+  min-width: 0;
+}
+
+.stock-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 36px rgba(2, 6, 23, 0.08);
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #eee 25%, #f7f7f7 50%, #eee 75%);
+  background-size: 200% 100%;
+  animation: shine 1.2s linear infinite;
+}
+
+/* ---------------- CARD TOP ---------------- */
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.symbol {
+  letter-spacing: 0.4px;
+}
+
+.stock-logo-img {
+  width: 31px;
+  height: 31px;
+  object-fit: contain;
+  padding-left: 8px;
+  padding-top: 8px;
+}
+
+.stock-logo {
+  border-radius: 50%;
+  background: var(--bg-white);
+  width: 40px;
+  height: 40px;
+}
+
+.actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+/* ---------------- BODY ---------------- */
+.card-body {
+  display: block;
+  gap: 12px;
+  align-items: center;
+}
+
+.values {
+  display: flex;
+  flex:1;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.left .big {
+  font-weight: 700;
+  font-size: 1.02rem;
+}
+
+.right .small-label {
+  font-size: 0.75rem;
+  color: #c3c4ad;
+}
+
+.right .small-val {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* ---------------- PERCENT ---------------- */
+.percent {
+  font-weight: 700;
+}
+
+.percent.up {
+  color: var(--success);
+}
+
+.percent.down {
+  color: var(--danger);
+}
+
+/* ---------------- SPARKLINE ---------------- */
+.spark {
+  display: block;
+  margin-left: 8px;
+}
+
+/* ---------------- FOOTER ---------------- */
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.footer-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* ---------------- DRAWER ---------------- */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.35);
+  display: flex;
+  justify-content: flex-end;
+  z-index: 60;
+}
+
+.drawer {
+  width: 420px;
+  max-width: 95vw;
+  background: #fff;
+  height: 100%;
+  padding: 18px;
+  box-shadow: -30px 0 60px rgba(2, 6, 23, 0.12);
+  overflow: auto;
+}
+
+.drawer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  margin-bottom: 12px;
+}
+
+.drawer-chart {
+  margin-bottom: 12px;
+}
+
+.drawer-title {
+  display: grid;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.drawer-logo-img {
+  width: 7rem;
+  height: 7rem;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.drawer-footer {
+  position: absolute;
+  bottom: 0;
+}
+
+/* ---------------- HELPERS ---------------- */
+.icon-btn {
+  border: 0;
+  background: transparent;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.close-btn {
+  font-size: 2.1rem;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.error-box {
+  padding: 20px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: -1px -1px 8px -1px #05305c40;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.retry-btn {
+  box-shadow: 0 2px 8px #02376d78;
+}
+
+@keyframes shine {
   to {
-    transform: rotate(360deg);
+    background-position: -200% 0;
   }
+}
+
+/* Accessibility focus */
+.stock-card:focus {
+  outline: 3px solid rgba(124, 58, 237, 0.12);
+  outline-offset: 3px;
+}
+
+.box-shadow-ui {
+  box-shadow: 0 2px 8px var(--card-bg),
+              0 2px 8px var(--card-bg),
+              0 2px 8px var(--card-bg),
+              0 2px 8px var(--card-bg);
 }
